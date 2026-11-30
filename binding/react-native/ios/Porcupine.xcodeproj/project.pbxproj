@@ -26,7 +26,6 @@
 		02112C5A25CCC1C800003A93 /* PvPorcupine.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = PvPorcupine.xcframework; sourceTree = "<group>"; };
 		134814201AA4EA6300B7C361 /* libPorcupine.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libPorcupine.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		B3E7B5891CC2AC0600A0062D /* Porcupine.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Porcupine.m; sourceTree = "<group>"; };
-		F4FF95D5245B92E700C19C63 /* Porcupine-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Porcupine-Bridging-Header.h"; sourceTree = "<group>"; };
 		F4FF95D6245B92E800C19C63 /* Porcupine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Porcupine.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -69,7 +68,6 @@
 			children = (
 				F4FF95D6245B92E800C19C63 /* Porcupine.swift */,
 				B3E7B5891CC2AC0600A0062D /* Porcupine.m */,
-				F4FF95D5245B92E700C19C63 /* Porcupine-Bridging-Header.h */,
 				134814211AA4EA7D00B7C361 /* Products */,
 				0212DAF9254CCFE1001A11F3 /* Frameworks */,
 				C0A73A08B764400F863BFF62 /* Libraries */,
@@ -262,7 +260,6 @@
 				PRODUCT_NAME = Porcupine;
 				SKIP_INSTALL = YES;
 				SWIFT_INCLUDE_PATHS = "${SRCROOT}";
-				SWIFT_OBJC_BRIDGING_HEADER = "Porcupine-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 			};
@@ -287,7 +284,6 @@
 				PRODUCT_NAME = Porcupine;
 				SKIP_INSTALL = YES;
 				SWIFT_INCLUDE_PATHS = "${SRCROOT}";
-				SWIFT_OBJC_BRIDGING_HEADER = "Porcupine-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
