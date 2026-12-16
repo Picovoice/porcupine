@@ -104,9 +104,8 @@ fs.writeFileSync(
 })();`
 );
 
-const command = (process.platform === "win32") ? "npx.cmd" : "npx";
-
-child_process.execSync(`${command} react-scripts ${args.join(" ")}`, {  
-  shell: true,
-  stdio: 'inherit'
-});
+child_process.execFileSync(
+  process.execPath,
+  [require.resolve("react-scripts/bin/react-scripts.js"), ...args],
+  { stdio: "inherit" }
+);
