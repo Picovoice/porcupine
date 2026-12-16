@@ -6,17 +6,17 @@
   "dependencies": {
     "@picovoice/porcupine-react": "4.0.0",
     "@picovoice/web-voice-processor": "~4.0.8",
-    "@types/node": "^18.11.9",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-scripts": "5.0.1",
-    "typescript": "^4.6.4"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "eslint": "^8.13.0"
+    "@types/node": "^18.11.9",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^8.13.0",
+    "react-scripts": "5.0.1",
+    "typescript": "^4.6.4"
   },
   "scripts": {
     "start": "node scripts/run_demo.js start",
