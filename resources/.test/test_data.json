@@ -3,39 +3,48 @@
 		"singleKeyword": [
 			{
 				"language": "en",
-				"wakeword": "porcupine"
+				"wakeword": "porcupine",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "fr",
-				"wakeword": "mon chouchou"
+				"wakeword": "mon chouchou",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "de",
-				"wakeword": "heuschrecke"
+				"wakeword": "heuschrecke",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "it",
-				"wakeword": "cameriere"
+				"wakeword": "cameriere",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "ja",
-				"wakeword": "りんご"
+				"wakeword": "りんご",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "ko",
-				"wakeword": "빅스비"
+				"wakeword": "빅스비",
+				"sensitivity": 0.65
 			},
 			{
 				"language": "zh",
-				"wakeword": "豪猪"
+				"wakeword": "豪猪",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "pt",
-				"wakeword": "fenômeno"
+				"wakeword": "fenômeno",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "es",
-				"wakeword": "manzana"
+				"wakeword": "manzana",
+				"sensitivity": 0.5
 			}
 		],
 		"multipleKeyword": [
