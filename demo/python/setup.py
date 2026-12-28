@@ -55,6 +55,6 @@ setuptools.setup(
             'porcupine_demo_mic=pvporcupinedemo.porcupine_demo_mic:main',
         ],
     ),
-    python_requires='>=3.9',
+    python_requires='>=3.10',
     keywords="wake word engine, hotword detection, keyword spotting, wake word detection, voice commands",
 )
