@@ -29,7 +29,7 @@
 			{
 				"language": "ko",
 				"wakeword": "빅스비",
-				"sensitivity": 0.65
+				"sensitivity": 0.5
 			},
 			{
 				"language": "zh",
