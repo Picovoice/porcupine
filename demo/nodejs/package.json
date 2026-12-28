@@ -1,6 +1,6 @@
 {
   "name": "@picovoice/porcupine-node-demo",
-  "version": "4.0.2",
+  "version": "5.0.0",
   "description": "Picovoice Porcupine Node.js file-based and microphone demos",
   "scripts": {
     "file": "node file.js",
@@ -17,7 +17,7 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@picovoice/porcupine-node": "4.0.2",
-    "@picovoice/pvrecorder-node": "~1.2.5",
+    "@picovoice/pvrecorder-node": "file:../../binding/nodejs",
     "commander": "^6.1.0",
     "wavefile": "^11.0.0"
   },
