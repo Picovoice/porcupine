@@ -18,6 +18,9 @@ on:
       - '!demo/android/Activity/README.md'
       - '!demo/android/Service/README.md'
       - '!demo/android/STT/README.md'
+      
+env:
+  PV_WORKFLOW_MODE: staging
 
 jobs:
   build-activity-demo:

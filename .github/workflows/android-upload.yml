@@ -12,6 +12,9 @@ on:
     paths:
       - '.github/workflows/android-upload.yml'
       - 'demo/android/Activity/**/build.gradle'
+      
+env:
+  PV_WORKFLOW_MODE: staging
 
 jobs:
   upload-activity-demo:
@@ -28,6 +31,14 @@ jobs:
       with:
         java-version: 17
         distribution: 'temurin'
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.3'
+
+    - name: Install Fastlane
+      run: gem install fastlane
 
     - name: Set up service json
       run: echo ${{secrets.GOOGLE_PLAY_SERVICE_JSON}} | base64 -d > ./service-account.json

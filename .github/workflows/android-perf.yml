@@ -14,6 +14,9 @@ on:
       - '.github/workflows/android-perf.yml'
       - 'binding/android/PorcupineTestApp/**/build.gradle'
       - 'binding/android/PorcupineTestApp/**'
+      
+env:
+  PV_WORKFLOW_MODE: staging
 
 defaults:
   run:

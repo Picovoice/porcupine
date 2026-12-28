@@ -18,6 +18,9 @@ on:
       - 'resources/.test/**'
       - 'resources/audio_samples/**'
       - 'script/automation/devicefarm.py'
+      
+env:
+  PV_WORKFLOW_MODE: staging
 
 defaults:
   run:
