@@ -320,6 +320,7 @@ describe('Porcupine Binding', function () {
                   publicPath: `/test/keywords/${encodedKeywordName}_wasm.ppn`,
                   forceWrite: true,
                   label: encodedKeywordName,
+                  sensitivity: testParam.sensitivity
                 },
                 model: {
                   publicPath: `/test/porcupine_params${suffix}.pv`,
@@ -352,6 +353,7 @@ describe('Porcupine Binding', function () {
                   .digest('hex')}_wasm.ppn`,
                 forceWrite: true,
                 label: wakeword,
+                sensitivity: testParam.sensitivities[testParam.wakewords.indexOf(wakeword)]
               })
             );
 
