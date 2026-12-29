@@ -192,7 +192,9 @@ public class BaseTest {
             while (remaining > 0) {
                 long skipped = in.skip(remaining);
                 if (skipped <= 0) {
-                    if (in.read() == -1) throw new IOException("Invalid WAV header");
+                    if (in.read() == -1) {
+                        throw new IOException("Invalid WAV header");
+                    }
                     skipped = 1;
                 }
                 remaining -= skipped;
@@ -204,7 +206,9 @@ public class BaseTest {
         int offset = 0;
         while (offset < b.length) {
             int n = in.read(b, offset, b.length - offset);
-            if (n == -1) throw new IOException("Invalid WAV header");
+            if (n == -1) {
+                throw new IOException("Invalid WAV header");
+            }
             offset += n;
         }
     }
