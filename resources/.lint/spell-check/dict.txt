@@ -146,6 +146,7 @@ porcupinedemoservice
 porcupinefiledemo
 porcupinemicdemo
 porcupinetestapp
+precomposed
 prefs
 println
 prueba
