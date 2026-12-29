@@ -1,5 +1,5 @@
 //
-// Copyright 2020-2025 Picovoice Inc.
+// Copyright 2020-2026 Picovoice Inc.
 //
 // You may not use this file except in compliance with the license. A copy of the license is located in the "LICENSE"
 // file accompanying this source.
@@ -40,6 +40,7 @@ function testPorcupineDetection(
   language: string,
   keywords: string[] | BuiltinKeyword[],
   groundTruth: number[] | number,
+  sensitivities: number[],
   audioFileName: string | null = null): void {
   const keywordPaths = keywords.map(keyword => getKeywordPathsByLanguage(language, keyword)
   );
@@ -48,7 +49,7 @@ function testPorcupineDetection(
   const engineInstance = new Porcupine(
     ACCESS_KEY,
     keywordPaths,
-    Array(keywordPaths.length).fill(0.5),
+    sensitivities,
     { modelPath, device: DEVICE }
   );
 
@@ -117,24 +118,23 @@ describe("error message stack", () => {
 
 describe("successful keyword detections", () => {
   it.each(SINGLE_KEYWORD_PARAMETERS)(
-    'testing single keyword for %p with %p', (language: string, keyword: string, filename: string) => {
-      testPorcupineDetection(language, [keyword], [0], filename);
+    'testing single keyword for %p with %p', (language: string, keyword: string, filename: string, sensitivity: number) => {
+      testPorcupineDetection(language, [keyword], [0], [sensitivity], filename);
     });
 
   it.each(MULTIPLE_KEYWORDS_PARAMETERS)(
-    'testing multiple for %p with %p', (language: string, keywords: string[], result: number[]) => {
-      testPorcupineDetection(language, keywords, result);
+    'testing multiple for %p with %p', (language: string, keywords: string[], result: number[], sensitivities: number[]) => {
+      testPorcupineDetection(language, keywords, result, sensitivities);
     });
 
   test("builtin keyword 'GRASSHOPPER'", () => {
-    testPorcupineDetection("en", [BuiltinKeyword.GRASSHOPPER], 1);
+    testPorcupineDetection("en", [BuiltinKeyword.GRASSHOPPER], 1, [0.5]);
   });
 
   test("single keyword multiple detection", () => {
-    testPorcupineDetection("en", ['porcupine'], 2);
+    testPorcupineDetection("en", ['porcupine'], 2, [0.5]);
   });
-}
-);
+});
 
 describe("Non ascii characters", () => {
   test("single non ascii character in the model name", () => {
