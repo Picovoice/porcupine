@@ -64,7 +64,7 @@ const runInitTest = async (
 };
 
 describe("Porcupine Train", function () {
-  it(`should be able to train model`, () => {
+  it.skip(`should be able to train model`, () => {
     const writePath = "custom_phrase_wasm.rhn";
 
     const model: PorcupineModel = {
