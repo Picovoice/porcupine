@@ -1,5 +1,5 @@
 /*
-    Copyright 2020-2025 Picovoice Inc.
+    Copyright 2020-2026 Picovoice Inc.
 
     You may not use this file except in compliance with the license. A copy of the license is located in the "LICENSE"
     file accompanying this source.
@@ -83,6 +83,7 @@ namespace PorcupineTest
         {
             public string language { get; set; }
             public string wakeword { get; set; }
+            public float sensitivity { get; set; }
         }
 
         public static IEnumerable<object[]> SingleKeywordTestData
@@ -95,7 +96,8 @@ namespace PorcupineTest
                     .Select(x => new object[] {
                         x.language,
                         x.wakeword,
-                        x.wakeword.Replace(' ', '_') + ".wav"
+                        x.wakeword.Replace(' ', '_') + ".wav",
+                        x.sensitivity
                     });
             }
         }
@@ -107,6 +109,7 @@ namespace PorcupineTest
             public string language { get; set; }
             public string[] wakewords { get; set; }
             public int[] groundTruth { get; set; }
+            public float[] sensitivities { get; set; }
         }
 
         public static IEnumerable<object[]> MultipleKeywordTestData
@@ -120,7 +123,8 @@ namespace PorcupineTest
                         x.language,
                         x.wakewords,
                         AppendLanguage("multiple_keywords", x.language) + ".wav",
-                        x.groundTruth
+                        x.groundTruth,
+                        x.sensitivities
                     });
             }
         }
@@ -183,9 +187,11 @@ namespace PorcupineTest
                 if (result >= 0)
                 {
                     results.Add(result);
+                    Console.WriteLine($"keyword {result} at {(double)start / _porcupine.SampleRate:F2}s");
                 }
             }
 
+            Console.WriteLine($"{audioFileName}: [{string.Join(", ", results)}]");
             Assert.AreEqual(expectedResults.Count, results.Count, $"Should have found {expectedResults.Count} keywords, but {results.Count} were found.");
             for (int i = 0; i < results.Count; i++)
             {
@@ -275,13 +281,14 @@ namespace PorcupineTest
 
         [TestMethod]
         [DynamicData(nameof(SingleKeywordTestData))]
-        public void TestSingleKeyword(string language, string keyword, string testAudio)
+        public void TestSingleKeyword(string language, string keyword, string testAudio, float sensitivity)
         {
             _porcupine = Porcupine.FromKeywordPaths(
                 _accessKey,
                 GetKeywordPaths(language, new List<string> { keyword }),
                 GetModelPath(language),
-                device: _device
+                device: _device,
+                sensitivities: new List<float> { sensitivity }
             );
 
             RunTestCase(
@@ -292,13 +299,14 @@ namespace PorcupineTest
 
         [TestMethod]
         [DynamicData(nameof(MultipleKeywordTestData))]
-        public void TestMultipleKeyword(string language, string[] keywords, string testAudio, int[] groundTruth)
+        public void TestMultipleKeyword(string language, string[] keywords, string testAudio, int[] groundTruth, float[] sensitivities)
         {
             _porcupine = Porcupine.FromKeywordPaths(
                 _accessKey,
                 GetKeywordPaths(language, keywords.ToList()),
                 GetModelPath(language),
-                device: _device
+                device: _device,
+                sensitivities: sensitivities.ToList()
             );
 
             RunTestCase(
@@ -404,15 +412,27 @@ namespace PorcupineTest
         private List<short> GetPcmFromFile(string audioFilePath, int expectedSampleRate)
         {
             List<short> data = new List<short>();
-            using (BinaryReader reader = new BinaryReader(File.Open(audioFilePath, FileMode.Open)))
+            using (BinaryReader reader = new BinaryReader(File.OpenRead(audioFilePath)))
             {
-                reader.ReadBytes(24); // skip over part of the header
-                Assert.AreEqual(reader.ReadInt32(), expectedSampleRate, "Specified sample rate did not match test file.");
-                reader.ReadBytes(16); // skip over the rest of the header
-
-                while (reader.BaseStream.Position != reader.BaseStream.Length)
+                reader.ReadBytes(12); // RIFF header
+                while (reader.BaseStream.Position + 8 <= reader.BaseStream.Length)
                 {
-                    data.Add(reader.ReadInt16());
+                    string chunkId = new string(reader.ReadChars(4));
+                    int chunkSize = reader.ReadInt32();
+                    if (chunkId == "data")
+                    {
+                        for (int i = 0; i < chunkSize / 2; i++)
+                        {
+                            data.Add(reader.ReadInt16());
+                        }
+                        break;
+                    }
+
+                    byte[] chunk = reader.ReadBytes(chunkSize + (chunkSize % 2));
+                    if (chunkId == "fmt ")
+                    {
+                        Assert.AreEqual(expectedSampleRate, BitConverter.ToInt32(chunk, 4), "Specified sample rate did not match test file.");
+                    }
                 }
             }
 
