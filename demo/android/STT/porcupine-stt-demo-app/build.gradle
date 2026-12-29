@@ -5,7 +5,7 @@ android {
     compileSdk defaultTargetSdkVersion
     defaultConfig {
         applicationId "ai.picovoice.porcupine.sttdemo"
-        minSdkVersion 21
+        minSdkVersion 24
         targetSdkVersion defaultTargetSdkVersion
         versionCode 5
         versionName "4.0.0"
