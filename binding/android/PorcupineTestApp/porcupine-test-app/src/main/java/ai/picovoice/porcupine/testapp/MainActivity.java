@@ -212,8 +212,7 @@ public class MainActivity extends AppCompatActivity {
         byte[] rawData = new byte[p.getFrameLength() * 2];
         short[] pcm = new short[p.getFrameLength()];
         ByteBuffer pcmBuff = ByteBuffer.wrap(rawData).order(ByteOrder.LITTLE_ENDIAN);
-
-        audioInputStream.skip(44);
+        skipWavHeader(audioInputStream);
 
         ArrayList<Integer> detectionResults = new ArrayList<>();
         while (audioInputStream.available() > 0) {
@@ -242,5 +241,53 @@ public class MainActivity extends AppCompatActivity {
 
         is.close();
         os.close();
+    }
+
+    private void skipWavHeader(InputStream in) throws IOException {
+        byte[] header = new byte[12];
+        readFully(in, header);
+
+        if (header[0] != 'R' || header[1] != 'I' ||
+                header[2] != 'F' || header[3] != 'F' ||
+                header[8] != 'W' || header[9] != 'A' ||
+                header[10] != 'V' || header[11] != 'E') {
+            throw new IOException("Invalid WAV file");
+        }
+
+        byte[] chunk = new byte[8];
+
+        while (true) {
+            readFully(in, chunk);
+
+            if (chunk[0] == 'd' && chunk[1] == 'a' &&
+                    chunk[2] == 't' && chunk[3] == 'a') {
+                return;
+            }
+
+            long size = (chunk[4] & 0xffL) |
+                    ((chunk[5] & 0xffL) << 8) |
+                    ((chunk[6] & 0xffL) << 16) |
+                    ((chunk[7] & 0xffL) << 24);
+
+            long remaining = size + (size & 1);
+
+            while (remaining > 0) {
+                long skipped = in.skip(remaining);
+                if (skipped <= 0) {
+                    if (in.read() == -1) throw new IOException("Invalid WAV header");
+                    skipped = 1;
+                }
+                remaining -= skipped;
+            }
+        }
+    }
+
+    private void readFully(InputStream in, byte[] b) throws IOException {
+        int offset = 0;
+        while (offset < b.length) {
+            int n = in.read(b, offset, b.length - offset);
+            if (n == -1) throw new IOException("Invalid WAV header");
+            offset += n;
+        }
     }
 }
