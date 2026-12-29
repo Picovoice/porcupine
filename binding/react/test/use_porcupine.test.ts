@@ -93,6 +93,7 @@ describe('Porcupine binding', () => {
             label: testInfo.wakeword,
             publicPath: `${CYPRESS_BASE_URI}/test/keywords/${testInfo.wakeword}_wasm.ppn`,
             forceWrite: true,
+            sensitivity: testInfo.sensitivity
           },
           {
             publicPath: testInfo.language === 'en' ? `${CYPRESS_BASE_URI}/test/porcupine_params.pv` : `${CYPRESS_BASE_URI}/test/porcupine_params_${testInfo.language}.pv`,
