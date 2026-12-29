@@ -27,7 +27,7 @@ def load_test_data():
         (t['language'], [t['wakeword']], f"{t['wakeword'].replace(' ', '_')}.wav")
         for t in test_data['singleKeyword']]
     multiple_keywords_parameters = [
-        (t['language'], t['wakewords'], t['groundTruth']) for t in test_data['multipleKeyword']]
+        (t['language'], t['wakewords'], t['groundTruth'], t.get('sensitivities')) for t in test_data['multipleKeyword']]
 
     return single_keyword_parameters, multiple_keywords_parameters
 
