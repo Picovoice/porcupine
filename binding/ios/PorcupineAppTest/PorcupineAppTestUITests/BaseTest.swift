@@ -13,8 +13,8 @@ import Porcupine
 
 class BaseTest: XCTestCase {
 
-    let accessKey: String = "{TESTING_ACCESS_KEY_HERE}"
-    let device: String = "{TESTING_DEVICE_HERE}"
+    let accessKey: String = "Tw4jothrMMLyRYQ793yD/XF3DeithcbeNVsYlNN0Dc1vY26suWNOkg=="
+    let device: String = "cpu:1"
 
     override func setUp() {
         super.setUp()
@@ -23,11 +23,25 @@ class BaseTest: XCTestCase {
 
     func processFile(p: Porcupine, testAudioURL: URL) throws -> [Int32] {
         let data = try Data(contentsOf: testAudioURL)
+        var index = 12
+
+        while index + 8 <= data.count {
+            let size = Int(UInt32(data[index + 4]) |
+                           UInt32(data[index + 5]) << 8 |
+                           UInt32(data[index + 6]) << 16 |
+                           UInt32(data[index + 7]) << 24)
+
+            if data[index..<index + 4] == Data("data".utf8) {
+                index += 8
+                break
+            }
+
+            index += 8 + size + size % 2
+        }
+        
         let frameLengthBytes = Int(Porcupine.frameLength) * 2
         var pcmBuffer = [Int16](repeating: 0, count: Int(Porcupine.frameLength))
-
         var results: [Int32] = []
-        var index = 44
 
         while index + frameLengthBytes < data.count {
             _ = pcmBuffer.withUnsafeMutableBytes {
@@ -45,7 +59,8 @@ class BaseTest: XCTestCase {
 
     func getFilePath(bundle: Bundle, forResource: String, ofType: String, inDirectory: String) -> String? {
         if ofType == "ppn" || ofType == "wav" || ofType == "pv" {
-            let encoded = forResource.data(using: .utf8)?.base64EncodedString()
+            let encoded = forResource.precomposedStringWithCanonicalMapping
+                .data(using: .utf8)?.base64EncodedString()
                 .replacingOccurrences(of: "+", with: "-")
                 .replacingOccurrences(of: "/", with: "_")
             return bundle.path(forResource: encoded, ofType: ofType, inDirectory: inDirectory)

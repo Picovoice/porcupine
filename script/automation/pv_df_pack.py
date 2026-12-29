@@ -1,6 +1,7 @@
 import base64
 import argparse
 import os
+import unicodedata  
 
 
 if __name__ == "__main__":
@@ -20,6 +21,7 @@ if __name__ == "__main__":
 
     for file in found_files:
         filename, extension = os.path.basename(file).split(".")
+        filename = unicodedata.normalize("NFC", filename)
         new_filename = base64.urlsafe_b64encode(filename.encode('utf8')) if not args.unpack else base64.urlsafe_b64decode(filename.encode('utf8'))
         new_filename = new_filename.decode('utf8')
 
