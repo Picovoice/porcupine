@@ -13,8 +13,8 @@ import Porcupine
 
 class BaseTest: XCTestCase {
 
-    let accessKey: String = "Tw4jothrMMLyRYQ793yD/XF3DeithcbeNVsYlNN0Dc1vY26suWNOkg=="
-    let device: String = "cpu:1"
+    let accessKey: String = "{TESTING_ACCESS_KEY_HERE}"
+    let device: String = "{TESTING_DEVICE_HERE}"
 
     override func setUp() {
         super.setUp()
@@ -38,7 +38,7 @@ class BaseTest: XCTestCase {
 
             index += 8 + size + size % 2
         }
-        
+
         let frameLengthBytes = Int(Porcupine.frameLength) * 2
         var pcmBuffer = [Int16](repeating: 0, count: Int(Porcupine.frameLength))
         var results: [Int32] = []
