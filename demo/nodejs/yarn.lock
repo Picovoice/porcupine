@@ -2,10 +2,10 @@
 # yarn lockfile v1
 
 
-"@picovoice/porcupine-node@4.0.1":
-  version "4.0.1"
-  resolved "https://registry.yarnpkg.com/@picovoice/porcupine-node/-/porcupine-node-4.0.1.tgz#ff06b78b87337483d4629b11b7d527c697c3d241"
-  integrity sha512-k5sEGIkt6AmuEx+94MCSmgPbcrbJ1F2Pf2TCN3aHeP4WFUpqfB0s3AE0jJTp/S9SmjAV7ORSmlF38yYFV6YxPg==
+"@picovoice/porcupine-node@=5.0.0":
+  version "5.0.0"
+  resolved "https://registry.yarnpkg.com/@picovoice/porcupine-node/-/porcupine-node-5.0.0.tgz#fe2360b5b8fd148b45e22d218ed98b521198d455"
+  integrity sha512-trcqmYiJ3K8Dd5gcYfWYXJRKWdfOwjYjcFyBrFenzU/h8hAtxv/8gJ9Y3g59vwzfMub7LpKZJvyQh62XRoeASg==
 
 "@picovoice/pvrecorder-node@~1.2.5":
   version "1.2.5"
