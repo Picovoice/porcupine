@@ -2,9 +2,26 @@ apply plugin: 'com.android.library'
 
 ext {
     PUBLISH_GROUP_ID = 'ai.picovoice'
-    PUBLISH_VERSION = '4.0.2'
+    PUBLISH_VERSION = '5.0.0'
     PUBLISH_ARTIFACT_ID = 'porcupine-android'
 }
+
+// ************** REMOVE AFTER RELEASE ********************
+apply plugin: 'maven-publish'
+publishing {
+    publications {
+        release(MavenPublication) {
+            groupId = "ai.picovoice"
+            artifactId = "porcupine-android"
+            version = "5.0.0"
+            artifact("$buildDir/outputs/aar/porcupine-release.aar")
+        }
+    }
+    repositories {
+        mavenLocal()
+    }
+}
+// ************** REMOVE AFTER RELEASE ********************
 
 android {
     compileSdkVersion defaultTargetSdkVersion
