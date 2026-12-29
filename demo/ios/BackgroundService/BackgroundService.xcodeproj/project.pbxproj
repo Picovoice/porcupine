@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1E5CC79B30E3347A00DBF1BF /* Porcupine in Frameworks */ = {isa = PBXBuildFile; productRef = 1E5CC79A30E3347A00DBF1BF /* Porcupine */; };
+		346DA59230E477B900E95A83 /* Porcupine in Frameworks */ = {isa = PBXBuildFile; productRef = 346DA59130E477B900E95A83 /* Porcupine */; };
 		5A210C632DA6E77C00FC64D6 /* BackgroundServiceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A210C5D2DA6E77C00FC64D6 /* BackgroundServiceApp.swift */; };
 		5A210C642DA6E77C00FC64D6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A210C5E2DA6E77C00FC64D6 /* ContentView.swift */; };
 		5A210C652DA6E77C00FC64D6 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A210C602DA6E77C00FC64D6 /* NotificationManager.swift */; };
@@ -33,6 +34,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				346DA59230E477B900E95A83 /* Porcupine in Frameworks */,
 				1E5CC79B30E3347A00DBF1BF /* Porcupine in Frameworks */,
 				5AD8B4772D9C5C9D0077FA19 /* SwiftySound in Frameworks */,
 			);
@@ -98,6 +100,7 @@
 			packageProductDependencies = (
 				5AD8B4762D9C5C9D0077FA19 /* SwiftySound */,
 				1E5CC79A30E3347A00DBF1BF /* Porcupine */,
+				346DA59130E477B900E95A83 /* Porcupine */,
 			);
 			productName = BackgroundService;
 			productReference = 5AD8B45B2D9C5BB60077FA19 /* BackgroundService.app */;
@@ -130,7 +133,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				5AD8B4752D9C5C9D0077FA19 /* XCRemoteSwiftPackageReference "SwiftySound" */,
-				1E5CC79930E3347A00DBF1BF /* XCLocalSwiftPackageReference "../../../../porcupine" */,
+				346DA59030E477B900E95A83 /* XCRemoteSwiftPackageReference "porcupine" */,
 			);
 			productRefGroup = 5AD8B45C2D9C5BB60077FA19 /* Products */;
 			projectDirPath = "";
@@ -372,14 +375,15 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		1E5CC79930E3347A00DBF1BF /* XCLocalSwiftPackageReference "../../../../porcupine" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../../../../porcupine;
-		};
-/* End XCLocalSwiftPackageReference section */
-
 /* Begin XCRemoteSwiftPackageReference section */
+		346DA59030E477B900E95A83 /* XCRemoteSwiftPackageReference "porcupine" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/picovoice/porcupine";
+			requirement = {
+				kind = exactVersion;
+				version = 5.0.0;
+			};
+		};
 		5AD8B4752D9C5C9D0077FA19 /* XCRemoteSwiftPackageReference "SwiftySound" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/adamcichy/SwiftySound.git";
@@ -393,6 +397,11 @@
 /* Begin XCSwiftPackageProductDependency section */
 		1E5CC79A30E3347A00DBF1BF /* Porcupine */ = {
 			isa = XCSwiftPackageProductDependency;
+			productName = Porcupine;
+		};
+		346DA59130E477B900E95A83 /* Porcupine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 346DA59030E477B900E95A83 /* XCRemoteSwiftPackageReference "porcupine" */;
 			productName = Porcupine;
 		};
 		5AD8B4762D9C5C9D0077FA19 /* SwiftySound */ = {

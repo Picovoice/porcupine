@@ -249,7 +249,7 @@
 			);
 			mainGroup = 1E7744A727CD9D7E00491D0B;
 			packageReferences = (
-				1E5CC79230E3340800DBF1BF /* XCLocalSwiftPackageReference "../../../../porcupine" */,
+				346DA58F30E4775000E95A83 /* XCRemoteSwiftPackageReference "porcupine" */,
 			);
 			productRefGroup = 1E7744B127CD9D7E00491D0B /* Products */;
 			projectDirPath = "";
@@ -672,6 +672,14 @@
 			requirement = {
 				kind = exactVersion;
 				version = 4.0.1;
+			};
+		};
+		346DA58F30E4775000E95A83 /* XCRemoteSwiftPackageReference "porcupine" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/picovoice/porcupine";
+			requirement = {
+				kind = exactVersion;
+				version = 5.0.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
