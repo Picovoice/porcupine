@@ -48,6 +48,9 @@ public class LanguageTests extends BaseTest {
     @Parameterized.Parameter(value = 3)
     public int[] expectedResults;
 
+    @Parameterized.Parameter(value = 3)
+    public float[] sensitivities;
+
     @Parameterized.Parameters(name = "{0}")
     public static Collection<Object[]> initParameters() throws IOException {
         String testDataJsonString = getTestDataString();
@@ -61,6 +64,7 @@ public class LanguageTests extends BaseTest {
             String language = testData.get("language").getAsString();
             JsonArray keywords = testData.getAsJsonArray("wakewords");
             JsonArray groundTruthJson = testData.getAsJsonArray("groundTruth");
+            JsonArray sensitivitiesJson = testData.getAsJsonArray("sensitivities");
 
             String modelFile = String.format("porcupine_params_%s.pv", language);
             String[] keywordFiles = new String[keywords.size()];
@@ -74,6 +78,11 @@ public class LanguageTests extends BaseTest {
                 groundTruth[j] = groundTruthJson.get(j).getAsInt();
             }
 
+            float[] sensitivities = new float[sensitivitiesJson.size()];
+            for (int j = 0; j < sensitivitiesJson.size(); j++) {
+                sensitivities[j] = sensitivitiesJson.get(j).getAsFloat();
+            }
+
             if (Objects.equals(language, "en")) {
                 modelFile = "porcupine_params.pv";
                 audioFile = "multiple_keywords.wav";
@@ -83,7 +92,8 @@ public class LanguageTests extends BaseTest {
                     modelFile,
                     keywordFiles,
                     audioFile,
-                    groundTruth
+                    groundTruth,
+                    sensitivities
             });
         }
 
@@ -97,13 +107,14 @@ public class LanguageTests extends BaseTest {
         String[] keywordPaths = new String[keywordFiles.length];
         for (int i = 0; i < keywordFiles.length; i++) {
             keywordPaths[i] = getKeywordFilepath(keywordFiles[i]);
-
         }
+
         Porcupine p = new Porcupine.Builder()
                 .setAccessKey(accessKey)
                 .setModelPath(modelPath)
                 .setDevice(device)
                 .setKeywordPaths(keywordPaths)
+                .setSensitivities(sensitivities)
                 .build(appContext);
 
         assertTrue(p.getVersion() != null && !p.getVersion().isEmpty());
