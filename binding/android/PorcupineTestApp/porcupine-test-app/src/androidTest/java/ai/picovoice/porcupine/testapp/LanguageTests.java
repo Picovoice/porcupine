@@ -48,7 +48,7 @@ public class LanguageTests extends BaseTest {
     @Parameterized.Parameter(value = 3)
     public int[] expectedResults;
 
-    @Parameterized.Parameter(value = 3)
+    @Parameterized.Parameter(value = 4)
     public float[] sensitivities;
 
     @Parameterized.Parameters(name = "{0}")
