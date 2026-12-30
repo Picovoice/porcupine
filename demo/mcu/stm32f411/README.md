@@ -25,6 +25,11 @@ For this demo, you need to:
 2. Download [STM32Cube MCU Package for STM32F4 series](https://www.st.com/en/embedded-software/stm32cubef4.html) and
    extract it somewhere on your computer.
 <!-- markdown-link-check-enable -->
+
+## Libraries and Keywords
+
+To get library and keyword files to use with this demo please contact picovoice at https://picovoice.ai/contact.
+
 ## AccessKey
 
 Porcupine requires a valid Picovoice `AccessKey` at initialization. `AccessKey` acts as your credentials when using
