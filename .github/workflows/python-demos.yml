@@ -40,12 +40,6 @@ jobs:
     - name: Pre-build dependencies
       run: python -m pip install --upgrade pip
 
-    # ************** REMOVE AFTER RELEASE ********************
-    - name: Build binding
-      run: |
-        pip install wheel setuptools && cd ../../binding/python && python3 setup.py sdist bdist_wheel && pip install dist/pvporcupine-5.0.0-py3-none-any.whl
-    # ********************************************************
-
     - name: Install dependencies
       run: pip install -r requirements.txt
 
@@ -88,12 +82,6 @@ jobs:
         python3 -m venv binding\python\.venv --symlinks
         binding\python\.venv\Scripts\activate
         echo PATH=$PATH >> $GITHUB_ENV
-
-    # ************** REMOVE AFTER RELEASE ********************
-    - name: Build binding
-      run: |
-        pip install wheel setuptools && cd ../../binding/python && python3 setup.py sdist bdist_wheel && pip install dist/pvporcupine-5.0.0-py3-none-any.whl --force-reinstall
-    # ********************************************************
 
     - name: Install dependencies
       run: pip3 install -r requirements.txt
