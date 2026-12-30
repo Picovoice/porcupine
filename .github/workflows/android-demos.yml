@@ -20,7 +20,7 @@ on:
       - '!demo/android/STT/README.md'
       
 env:
-  PV_WORKFLOW_MODE: staging
+  PV_WORKFLOW_MODE: release
 
 jobs:
   build-activity-demo:
