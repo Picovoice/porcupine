@@ -104,10 +104,10 @@
   resolved "https://registry.yarnpkg.com/@humanwhocodes/retry/-/retry-0.4.2.tgz#1860473de7dfa1546767448f333db80cb0ff2161"
   integrity sha512-xeO57FpIu4p1Ri3Jq/EXq4ClRm86dVF2z/+kvFnyqVYRavTZmaFaUBbWCOuuTh0o/g7DSsk6kc2vrS4Vl5oPOQ==
 
-"@picovoice/porcupine-web@4.0.1":
-  version "4.0.1"
-  resolved "https://registry.yarnpkg.com/@picovoice/porcupine-web/-/porcupine-web-4.0.1.tgz#ba1ff139590910702138b98047d49ef94a6349a0"
-  integrity sha512-FtmVJmxcyZS0zLf3X7Uo2ecnX49gTmw5hqI44LHTlf3VScfqoUT5h7CRSbX9Rqi478bexFpK7fnyMeALDniQ4Q==
+"@picovoice/porcupine-web@5.0.0":
+  version "5.0.0"
+  resolved "https://registry.yarnpkg.com/@picovoice/porcupine-web/-/porcupine-web-5.0.0.tgz#643d0cbaeb2d8ea5c248cd587ec6352effca3705"
+  integrity sha512-Q007vQo2U6VMZcxW1cmIgat4bk9csnUoB/ohweHVKK6BGlU4aAKAaBxE4PFrsmOSrAiFSveJlfMVrlLoAaHDvA==
   dependencies:
     "@picovoice/web-utils" "=1.4.4"
 
