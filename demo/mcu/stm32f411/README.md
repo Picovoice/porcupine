@@ -66,7 +66,6 @@ Then, to compile and run the demo project on a STM32f411 discovery board, perfor
 to [STM32 microcontroller debug toolbox](https://www.st.com/resource/en/application_note/dm00354244-stm32-microcontroller-debug-toolbox-stmicroelectronics.pdf)
 > , Chapter 7.
 <!-- markdown-link-check-enable -->
-For single wake-word demos, you can identify the default keyword for each language by referring to the [pv_params.h](./stm32f411e-disco/Inc/pv_params.h) file. Within this file, locate the language section enclosed by:
 
 ```c
 #if defined(__PV_LANGUAGE_{LANGUAGE_NAME}__)
