@@ -16,7 +16,7 @@ on:
       - 'binding/android/PorcupineTestApp/**'
       
 env:
-  PV_WORKFLOW_MODE: staging
+  PV_WORKFLOW_MODE: release
 
 defaults:
   run:
