@@ -26,7 +26,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 @RunWith(AndroidJUnit4.class)
 public class TrainTests extends BaseTest {
 
-    @Ignore
     @Test
     public void testTrainModel() throws PorcupineException {
         String outputPath = appContext.getFileStreamPath("custom_phrase_android.ppn").getAbsolutePath();

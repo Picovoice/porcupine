@@ -15,8 +15,6 @@ import Porcupine
 class PorcupineTrainTests: BaseTest {
 
     func testTrainModel() throws {
-        throw XCTSkip("Skipping test")
-
         let fileManager = FileManager.default
         let urls = fileManager.urls(for: .documentDirectory, in: .userDomainMask)
         guard let documentsDirectory = urls.first else {
