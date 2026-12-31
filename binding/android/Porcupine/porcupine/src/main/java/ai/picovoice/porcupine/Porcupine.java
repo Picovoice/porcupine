@@ -49,12 +49,7 @@ public class Porcupine {
 
     private static final String PV_API_URL = "https://rest.picovoice.ai/";
 
-    private static final OkHttpClient client = new OkHttpClient.Builder()
-            .connectTimeout(60, TimeUnit.SECONDS)
-            .readTimeout(60, TimeUnit.SECONDS)
-            .writeTimeout(60, TimeUnit.SECONDS)
-            .callTimeout(60, TimeUnit.SECONDS)
-            .build();
+    private static final OkHttpClient client = new OkHttpClient();
 
 
     private static final int[] KEYWORDS_RESOURCES = {
