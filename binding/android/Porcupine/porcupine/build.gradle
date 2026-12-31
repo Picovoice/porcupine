@@ -6,6 +6,23 @@ ext {
     PUBLISH_ARTIFACT_ID = 'porcupine-android'
 }
 
+// ************** REMOVE AFTER RELEASE ********************
+apply plugin: 'maven-publish'
+publishing {
+    publications {
+        release(MavenPublication) {
+            groupId = "ai.picovoice"
+            artifactId = "leopard-android"
+            version = "5.0.0"
+            artifact("$buildDir/outputs/aar/leopard-release.aar")
+        }
+    }
+    repositories {
+        mavenLocal()
+    }
+}
+// ************** REMOVE AFTER RELEASE ********************
+
 android {
     compileSdkVersion defaultTargetSdkVersion
 

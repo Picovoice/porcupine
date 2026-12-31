@@ -75,3 +75,6 @@
 ## [4.0.0] - 2025-12-10
 * Improved engine performance
 * Added support for running on multiple CPU cores
+
+## [5.0.0] - 2026-12-31
+* Bugfixes

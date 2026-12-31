@@ -164,3 +164,7 @@ public class SwiftPorcupinePlugin: NSObject, FlutterPlugin {
             message: error.localizedDescription, details: nil)
     }
 }
+
+#if SWIFT_PACKAGE
+public class PorcupinePlugin: SwiftPorcupinePlugin {}
+#endif

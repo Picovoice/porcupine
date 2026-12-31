@@ -1,8 +1,9 @@
 group 'ai.picovoice.flutter.porcupine'
-version '4.0.0'
+version '5.0.0'
 
 buildscript {
     repositories {
+        mavenLocal()  // TODO: REMOVE THIS
         google()
         mavenCentral()
     }
@@ -14,6 +15,7 @@ buildscript {
 
 rootProject.allprojects {
     repositories {
+        mavenLocal()  // TODO: REMOVE THIS
         google()
         mavenCentral()
     }
@@ -54,5 +56,5 @@ android {
 }
 
 dependencies {
-    implementation 'ai.picovoice:porcupine-android:4.0.0'
+    implementation 'ai.picovoice:porcupine-android:5.0.0'
 }

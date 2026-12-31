@@ -15,7 +15,8 @@ dependencies:
 
   # newer versions of bottom_picker aren't compatible with older versions of Flutter
   bottom_picker: 2.8.0
-  porcupine_flutter: 4.0.0
+  porcupine_flutter:
+    path: ../../binding/flutter
   path: ^1.9.0
 
 dev_dependencies:
@@ -26,6 +27,8 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 
 flutter:
+  config:
+    enable-swift-package-manager: true
   uses-material-design: true
   assets:
     - assets/
