@@ -21,7 +21,6 @@ class PorcupineTrainTestCase(unittest.TestCase):
 
     ACCESS_KEY = sys.argv[1]
 
-    @unittest.skip("")
     def test_train_model(self):
         relative_path = '../..'
 
