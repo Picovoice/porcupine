@@ -14,6 +14,9 @@ on:
       - '.github/workflows/android-perf.yml'
       - 'binding/android/PorcupineTestApp/**/build.gradle'
       - 'binding/android/PorcupineTestApp/**'
+      
+env:
+  PV_WORKFLOW_MODE: release
 
 defaults:
   run:
@@ -46,6 +49,11 @@ jobs:
       with:
         java-version: '11'
         distribution: 'temurin'
+
+    - name: Build binding
+      if: ${{ env.PV_WORKFLOW_MODE == 'staging' }}
+      run: ./gradlew assembleRelease --info
+      working-directory: binding/android/Porcupine
 
     - name: Copy test_resources
       run: ./copy_test_resources.sh

@@ -31,7 +31,7 @@ with open(os.path.join(os.path.dirname(__file__), "requirements.txt"), "r") as f
 
 setuptools.setup(
     name="pvporcupinedemo",
-    version="4.0.2",
+    version="5.0.0",
     author="Picovoice",
     author_email="hello@picovoice.ai",
     description="Porcupine wake word engine demos",
@@ -55,6 +55,6 @@ setuptools.setup(
             'porcupine_demo_mic=pvporcupinedemo.porcupine_demo_mic:main',
         ],
     ),
-    python_requires='>=3.9',
+    python_requires='>=3.10',
     keywords="wake word engine, hotword detection, keyword spotting, wake word detection, voice commands",
 )

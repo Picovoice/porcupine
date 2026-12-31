@@ -45,7 +45,7 @@ typedef struct pv_porcupine pv_porcupine_t;
  * @param num_keywords Number of keywords to monitor.
  * @param keyword_paths Absolute paths to keyword model files.
  * @param sensitivities Sensitivities for detecting keywords. Each value should be a number within [0, 1]. A higher
- * sensitivity results in fewer misses at the cost of increasing the false alarm rate.
+ * sensitivity results in fewer misses at the cost of increasing the false alarm rate.\
  * @param[out] object Constructed instance of Porcupine.
  * @return Status code. Returns 'PV_STATUS_INVALID_ARGUMENT', 'PV_STATUS_IO_ERROR', or 'PV_STATUS_OUT_OF_MEMORY' on
  * failure.
@@ -78,6 +78,33 @@ PV_API void pv_porcupine_delete(pv_porcupine_t *object);
  * @return Status code. Returns 'PV_STATUS_INVALID_ARGUMENT' or 'PV_STATUS_OUT_OF_MEMORY' on failure.
  */
 PV_API pv_status_t pv_porcupine_process(pv_porcupine_t *object, const int16_t *pcm, int32_t *keyword_index);
+
+/**
+ * Processes a frame of the incoming audio stream and emits the detection result and the wake-word duration in samples.
+ *
+ * @param object Porcupine object.
+ * @param pcm A frame of audio samples. The number of samples per frame can be attained by calling
+ * 'pv_porcupine_frame_length()'. The incoming audio needs to have a sample rate equal to 'pv_sample_rate()' and be
+ * 16-bit linearly-encoded. Porcupine operates on single-channel audio.
+ * @param[out] keyword_index Index of observed keyword at the end of the current frame. Indexing is 0-based and matches
+ * the ordering of keyword models provided to 'pv_porcupine_init()'. If no keyword is detected then it is set to -1.
+ * @param[out] keyword_num_samples Duration of the detected keyword, expressed as a number of audio samples. It is set
+ * only when a keyword is detected at the end of the current frame; otherwise it is set to -1. Divide this value by
+ * 'pv_sample_rate()' to obtain the keyword's duration in seconds.
+ * @return Status code. Returns 'PV_STATUS_INVALID_ARGUMENT' or 'PV_STATUS_OUT_OF_MEMORY' on failure.
+ */
+PV_API pv_status_t pv_porcupine_process_annotated(
+        pv_porcupine_t *object,
+        const int16_t *pcm,
+        int32_t *keyword_index,
+        int32_t *keyword_num_samples);
+
+/**
+ * Reset the Porcupine object.
+ *
+ * @param object Porcupine object.
+ */
+PV_API void pv_porcupine_reset(pv_porcupine_t *object);
 
 /**
  * Getter for version.

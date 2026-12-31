@@ -3,86 +3,104 @@
 		"singleKeyword": [
 			{
 				"language": "en",
-				"wakeword": "porcupine"
+				"wakeword": "porcupine",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "fr",
-				"wakeword": "mon chouchou"
+				"wakeword": "mon chouchou",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "de",
-				"wakeword": "heuschrecke"
+				"wakeword": "heuschrecke",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "it",
-				"wakeword": "cameriere"
+				"wakeword": "cameriere",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "ja",
-				"wakeword": "りんご"
+				"wakeword": "りんご",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "ko",
-				"wakeword": "빅스비"
+				"wakeword": "빅스비",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "zh",
-				"wakeword": "豪猪"
+				"wakeword": "豪猪",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "pt",
-				"wakeword": "fenômeno"
+				"wakeword": "fenômeno",
+				"sensitivity": 0.5
 			},
 			{
 				"language": "es",
-				"wakeword": "manzana"
+				"wakeword": "manzana",
+				"sensitivity": 0.5
 			}
 		],
 		"multipleKeyword": [
 			{
 				"language": "en",
 				"wakewords": ["americano", "blueberry", "bumblebee", "grapefruit", "grasshopper", "picovoice", "porcupine", "terminator"],
-				"groundTruth": [6, 0, 1, 2, 3, 4, 5, 6, 7]
+				"groundTruth": [6, 0, 1, 2, 3, 4, 5, 6, 7],
+				"sensitivities": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
 			},
 			{
 				"language": "fr",
 				"wakewords": ["framboise", "mon chouchou", "parapluie"],
-				"groundTruth": [0, 1, 0, 2]
+				"groundTruth": [0, 1, 0, 2],
+				"sensitivities": [0.5, 0.5, 0.5]
 			},
 			{
 				"language": "de",
 				"wakewords": ["ananas", "heuschrecke", "leguan", "stachelschwein"],
-				"groundTruth": [0, 1, 2, 3]
+				"groundTruth": [0, 1, 2, 3],
+				"sensitivities": [0.5, 0.5, 0.5, 0.5]
 			},
 			{
 				"language": "it",
 				"wakewords": ["espresso", "cameriere", "porcospino"],
-				"groundTruth": [2, 0, 1]
+				"groundTruth": [2, 0, 1],
+				"sensitivities": [0.5, 0.5, 0.5]
 			},
 			{
 				"language": "ja",
 				"wakewords": ["忍者", "武士", "りんご"],
-				"groundTruth": [2, 1, 0]
+				"groundTruth": [2, 1, 0],
+				"sensitivities": [0.5, 0.5, 0.5]
 			},
 			{
 				"language": "ko",
 				"wakewords": ["아이스크림", "빅스비", "코뿔소"],
-				"groundTruth": [1, 2, 0]
+				"groundTruth": [1, 2, 0],
+				"sensitivities": [0.5, 0.5, 0.65]
 			},
 			{
 				"language": "zh",
 				"wakewords": ["豪猪", "咖啡", "你好", "水饺"],
-				"groundTruth": [0, 1, 2, 3]
+				"groundTruth": [0, 1, 2, 3],
+				"sensitivities": [0.5, 0.5, 0.5, 0.65]
 			},
 			{
 				"language": "pt",
 				"wakewords": ["abacaxi", "fenômeno", "formiga"],
-				"groundTruth": [0, 2, 1]
+				"groundTruth": [0, 2, 1],
+				"sensitivities": [0.5, 0.5, 0.5]
 			},
 			{
 				"language": "es",
 				"wakewords": ["emparedado", "leopardo", "manzana"],
-				"groundTruth": [0, 1, 2]
+				"groundTruth": [0, 1, 2],
+				"sensitivities": [0.5, 0.5, 0.5]
 			}
 		]
 	}

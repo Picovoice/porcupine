@@ -33,10 +33,13 @@ class PorcupineTestCase(unittest.TestCase):
     access_key: str
     device: str
 
-    def run_porcupine(self, language, keywords, ground_truth, audio_file_name=None):
+    def run_porcupine(self, language, keywords, ground_truth, sensitivities=None, audio_file_name=None):
         relative_path = '../..'
 
         keyword_paths = get_keyword_paths_by_language(relative_path, language, keywords)
+
+        if sensitivities is None:
+            sensitivities = [0.5] * len(keyword_paths)
 
         porcupine = Porcupine(
             access_key=self.access_key,
@@ -44,7 +47,7 @@ class PorcupineTestCase(unittest.TestCase):
             model_path=get_model_path_by_language(relative_path, language),
             device=self.device,
             keyword_paths=keyword_paths,
-            sensitivities=[0.5] * len(keyword_paths))
+            sensitivities=sensitivities)
 
         audio_file = get_audio_file_by_language(relative_path, language, audio_file_name)
         audio = read_wav_file(
@@ -72,11 +75,12 @@ class PorcupineTestCase(unittest.TestCase):
             audio_file_name=audio_file_name)
 
     @parameterized.expand(multiple_keywords_parameters)
-    def test_multiple_keywords(self, language, keywords, ground_truth):
+    def test_multiple_keywords(self, language, keywords, ground_truth, sensitivities):
         self.run_porcupine(
             language=language,
             keywords=keywords,
-            ground_truth=ground_truth)
+            ground_truth=ground_truth,
+            sensitivities=sensitivities)
 
     def test_with_non_ascii_model_name(self):
         self.run_porcupine(

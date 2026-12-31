@@ -1,5 +1,5 @@
 /*
-    Copyright 2018-2025 Picovoice Inc.
+    Copyright 2018-2026 Picovoice Inc.
 
     You may not use this file except in compliance with the license. A copy of the license is
     located in the "LICENSE" file accompanying this source.
@@ -55,10 +55,12 @@ public class PorcupineTest {
             final String language = testData.get("language").getAsString();
             final String keyword = testData.get("wakeword").getAsString();
             final String testAudio = keyword.replace(' ', '_') + ".wav";
+            final float sensitivity = testData.get("sensitivity").getAsFloat();
             testArgs.add(Arguments.of(
                     language,
                     keyword,
-                    testAudio)
+                    testAudio,
+                    sensitivity)
             );
         }
         return testArgs.stream();
@@ -81,11 +83,13 @@ public class PorcupineTest {
                     testData.get("groundTruth"),
                     new TypeToken<ArrayList<Integer>>() {
                     }.getType());
+            final float[] sensitivities = gson.fromJson(testData.get("sensitivities"), float[].class);
             testArgs.add(Arguments.of(
                     language,
                     keywords,
                     testAudio,
-                    groundTruth)
+                    groundTruth,
+                    sensitivities)
             );
 
         }
@@ -244,7 +248,7 @@ public class PorcupineTest {
 
     @ParameterizedTest(name = "testSingleKeyword for ''{0}''")
     @MethodSource("singleKeywordProvider")
-    void testSingleKeyword(String language, String keyword, String audioFileName)
+    void testSingleKeyword(String language, String keyword, String audioFileName, float sensitivity)
             throws IOException, UnsupportedAudioFileException, PorcupineException {
         final String[] keywords = {keyword};
         porcupine = new Porcupine.Builder()
@@ -252,6 +256,7 @@ public class PorcupineTest {
                 .setModelPath(PorcupineTestUtils.getTestModelPath(language))
                 .setDevice(device)
                 .setKeywordPaths(PorcupineTestUtils.getTestKeywordPaths(language, keywords))
+                .setSensitivities(new float[]{sensitivity})
                 .build();
         runTestCase(
                 audioFileName,
@@ -264,13 +269,15 @@ public class PorcupineTest {
             String language,
             String[] keywords,
             String audioFileName,
-            ArrayList<Integer> results)
+            ArrayList<Integer> results,
+            float[] sensitivities)
             throws IOException, UnsupportedAudioFileException, PorcupineException {
         porcupine = new Porcupine.Builder()
                 .setAccessKey(accessKey)
                 .setModelPath(PorcupineTestUtils.getTestModelPath(language))
                 .setDevice(device)
                 .setKeywordPaths(PorcupineTestUtils.getTestKeywordPaths(language, keywords))
+                .setSensitivities(sensitivities)
                 .build();
         runTestCase(audioFileName, results);
     }

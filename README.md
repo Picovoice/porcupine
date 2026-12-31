@@ -1327,6 +1327,10 @@ pv_porcupine_delete(handle);
 
 ## Releases
 
+### v5.0.0 - December 31st, 2026
+
+- Bugfixes
+
 ### v4.0.0 - December 11th, 2025
 - Improved engine performance
 - Added support for running on GPU or multiple CPU cores

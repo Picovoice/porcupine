@@ -30,6 +30,7 @@ struct MultipleKeywordTest: Decodable {
     var language: String
     var wakewords: [String]
     var groundTruth: [Int]
+    var sensitivities: [Float]
 }
 
 class PorcupineLanguageTests: BaseTest {
@@ -73,7 +74,8 @@ class PorcupineLanguageTests: BaseTest {
                         accessKey: accessKey,
                         keywordPaths: keywordPaths,
                         modelPath: modelPath,
-                        device: device)
+                        device: device,
+                        sensitivities: testCase.sensitivities)
                 XCTAssert(Porcupine.version != "")
                 XCTAssert(Porcupine.frameLength > 0)
                 XCTAssert(Porcupine.sampleRate > 0)

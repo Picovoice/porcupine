@@ -8,10 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		1E0A9CC32FEDE5150007AC86 /* Porcupine in Frameworks */ = {isa = PBXBuildFile; productRef = 1E0A9CC22FEDE5150007AC86 /* Porcupine */; };
-		1E0A9CC52FEDE51D0007AC86 /* Porcupine in Frameworks */ = {isa = PBXBuildFile; productRef = 1E0A9CC42FEDE51D0007AC86 /* Porcupine */; };
-		1E0A9CC72FEDE5220007AC86 /* Porcupine in Frameworks */ = {isa = PBXBuildFile; productRef = 1E0A9CC62FEDE5220007AC86 /* Porcupine */; };
 		1E5B7AA127FFC12000F8BDDB /* PerformanceTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32769C288BB32DEA6645EC92 /* PerformanceTest.swift */; };
 		1E5B7ABA27FFC18400F8BDDB /* multiple_keywords.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1E5B7AB927FFC18400F8BDDB /* multiple_keywords.wav */; };
+		1E5CC79430E3340800DBF1BF /* Porcupine in Frameworks */ = {isa = PBXBuildFile; productRef = 1E5CC79330E3340800DBF1BF /* Porcupine */; };
+		1E5CC79630E3341500DBF1BF /* Porcupine in Frameworks */ = {isa = PBXBuildFile; productRef = 1E5CC79530E3341500DBF1BF /* Porcupine */; };
+		1E5CC79830E3341A00DBF1BF /* Porcupine in Frameworks */ = {isa = PBXBuildFile; productRef = 1E5CC79730E3341A00DBF1BF /* Porcupine */; };
 		1E7744B427CD9D7E00491D0B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E7744B327CD9D7E00491D0B /* AppDelegate.swift */; };
 		1E7744B827CD9D7E00491D0B /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E7744B727CD9D7E00491D0B /* ViewController.swift */; };
 		1E7744BB27CD9D7E00491D0B /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1E7744B927CD9D7E00491D0B /* Main.storyboard */; };
@@ -69,7 +70,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1E0A9CC72FEDE5220007AC86 /* Porcupine in Frameworks */,
+				1E5CC79830E3341A00DBF1BF /* Porcupine in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -77,6 +78,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1E5CC79430E3340800DBF1BF /* Porcupine in Frameworks */,
 				1E0A9CC32FEDE5150007AC86 /* Porcupine in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -85,7 +87,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1E0A9CC52FEDE51D0007AC86 /* Porcupine in Frameworks */,
+				1E5CC79630E3341500DBF1BF /* Porcupine in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -247,7 +249,7 @@
 			);
 			mainGroup = 1E7744A727CD9D7E00491D0B;
 			packageReferences = (
-				1E0A9CC12FEDE5150007AC86 /* XCRemoteSwiftPackageReference "porcupine" */,
+				346DA58F30E4775000E95A83 /* XCRemoteSwiftPackageReference "porcupine" */,
 			);
 			productRefGroup = 1E7744B127CD9D7E00491D0B /* Products */;
 			projectDirPath = "";
@@ -656,6 +658,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		1E5CC79230E3340800DBF1BF /* XCLocalSwiftPackageReference "../../../../porcupine" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../../../porcupine;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		1E0A9CC12FEDE5150007AC86 /* XCRemoteSwiftPackageReference "porcupine" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -663,6 +672,14 @@
 			requirement = {
 				kind = exactVersion;
 				version = 4.0.1;
+			};
+		};
+		346DA58F30E4775000E95A83 /* XCRemoteSwiftPackageReference "porcupine" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/picovoice/porcupine";
+			requirement = {
+				kind = exactVersion;
+				version = 5.0.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -673,14 +690,18 @@
 			package = 1E0A9CC12FEDE5150007AC86 /* XCRemoteSwiftPackageReference "porcupine" */;
 			productName = Porcupine;
 		};
-		1E0A9CC42FEDE51D0007AC86 /* Porcupine */ = {
+		1E5CC79330E3340800DBF1BF /* Porcupine */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 1E0A9CC12FEDE5150007AC86 /* XCRemoteSwiftPackageReference "porcupine" */;
 			productName = Porcupine;
 		};
-		1E0A9CC62FEDE5220007AC86 /* Porcupine */ = {
+		1E5CC79530E3341500DBF1BF /* Porcupine */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 1E0A9CC12FEDE5150007AC86 /* XCRemoteSwiftPackageReference "porcupine" */;
+			package = 1E5CC79230E3340800DBF1BF /* XCLocalSwiftPackageReference "../../../../porcupine" */;
+			productName = Porcupine;
+		};
+		1E5CC79730E3341A00DBF1BF /* Porcupine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1E5CC79230E3340800DBF1BF /* XCLocalSwiftPackageReference "../../../../porcupine" */;
 			productName = Porcupine;
 		};
 /* End XCSwiftPackageProductDependency section */
